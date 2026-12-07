@@ -2,18 +2,32 @@ name: Fetch GitHub Trending
 
 on:
   workflow_dispatch:
+    inputs:
+      sinces:
+        description: '抓取周期 (all = 全量 daily+weekly+monthly, daily = 仅语言日榜+全站三榜)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - daily
   # push:
   #   branches:
   #     - main
   schedule:
-    - cron: '0 1 * * *' # UTC 凌晨 1 点
-    - cron: '0 7 * * *' # UTC 早 7 点
-    - cron: '0 13 * * *' # UTC 中午 1 点
-    - cron: '0 19 * * *' # UTC 下午 7 点
+    - cron: '0 1 * * *' # UTC 凌晨 1 点（全量 daily + weekly + monthly）
+    - cron: '0 7 * * *' # UTC 早 7 点（语言 daily + 全站三榜）
+    - cron: '0 13 * * *' # UTC 中午 1 点（语言 daily + 全站三榜）
+    - cron: '0 19 * * *' # UTC 下午 7 点（语言 daily + 全站三榜）
+
+concurrency:
+  group: fetch-github-trending
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -34,17 +48,32 @@ jobs:
       #   run: pnpm gen:lang
 
       - name: Build the trending
-        run: pnpm build
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_SINCES: ${{ inputs.sinces }}
+          FETCH_CONCURRENCY: '6'
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_CRON" != "0 1 * * *" ]; then
+            export FETCH_SINCES="daily"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_SINCES" = "daily" ]; then
+            export FETCH_SINCES="daily"
+          else
+            export FETCH_SINCES="daily,weekly,monthly"
+          fi
+          echo "Running pnpm build with FETCH_SINCES=$FETCH_SINCES, FETCH_CONCURRENCY=$FETCH_CONCURRENCY"
+          pnpm build
 
       - name: Commit and Push changes
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add data/
           if ! git diff --cached --quiet; then
             COMMIT_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
             git commit -m "publish🚀: Fetch GitHub Trending at $COMMIT_TIME"
+            git pull --rebase origin main
             git push
           fi
         env:

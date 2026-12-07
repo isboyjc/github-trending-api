@@ -1,58 +1,76 @@
 const moment = require('moment');
-require('moment-timezone')
+require('moment-timezone');
 const path = require('path');
-const { writeFileSync, readFileSync, mkdirSync } = require('fs');
+const { readFileSync } = require('fs');
+const fsPromises = require('fs/promises');
 const { Builder } = require('xml2js');
-const { DATA_BASE_URL, TEMPLATE_BASE_URL } = require('./base')
+const { DATA_BASE_URL, TEMPLATE_BASE_URL } = require('./base');
 
 const dateTime = moment().tz('GMT').format('ddd, DD MMM YYYY HH:mm:ss [GMT]');
+const templateObj = JSON.parse(
+  readFileSync(path.resolve(__dirname, TEMPLATE_BASE_URL, 'template.json'), 'utf8')
+);
+const xmlBuilder = new Builder({ headless: true });
+const dirPromises = new Map();
 
-async function save (data, since = 'daily', language = 'all') {
-  const filePath = DATA_BASE_URL + since
-  await mkdirSync(
-    path.resolve(__dirname, filePath),
-    { recursive: true },
-    err => {
-      if (err) throw err;
-    }
-  );
+function ensureDir(dirPath) {
+  let promise = dirPromises.get(dirPath);
+  if (!promise) {
+    promise = fsPromises.mkdir(dirPath, { recursive: true });
+    dirPromises.set(dirPath, promise);
+  }
+  return promise;
+}
 
-  const json = generationJson(data, since, language)
-  const rss = JsonToRss(json)
+function applyTemplate(str, replacements) {
+  let result = str;
+  for (const [key, value] of Object.entries(replacements)) {
+    result = result.replaceAll(key, value);
+  }
+  return result;
+}
 
-  await writeFileSync(
-    path.resolve(__dirname, filePath, `${language}.json`),
-    JSON.stringify(json, null, 2),
-    'utf-8'
-  );
-  await writeFileSync(
-    path.resolve(__dirname, filePath, `${language}.xml`),
-    rss,
-    'utf-8'
-  );
-};
+async function save(data, since = 'daily', language = 'all') {
+  const dirPath = path.resolve(__dirname, DATA_BASE_URL + since);
+  await ensureDir(dirPath);
 
-function generationJson(data, since = 'daily', language = 'all'){
-  let templateContent = readFileSync(path.resolve(__dirname, TEMPLATE_BASE_URL, 'template.json'), 'utf8');
+  const json = generationJson(data, since, language);
+  const rss = JsonToRss(json);
+
+  await Promise.all([
+    fsPromises.writeFile(
+      path.resolve(dirPath, `${language}.json`),
+      JSON.stringify(json, null, 2),
+      'utf-8'
+    ),
+    fsPromises.writeFile(
+      path.resolve(dirPath, `${language}.xml`),
+      rss,
+      'utf-8'
+    )
+  ]);
+}
+
+function generationJson(data, since = 'daily', language = 'all') {
   const replacements = {
     '{{language}}': language.replace(/^./, match => match.toUpperCase()),
     '{{since}}': since.replace(/^./, match => match.toUpperCase()),
     '{{pubDate}}': dateTime
   };
-  for (const [key, value] of Object.entries(replacements)) {
-    templateContent = templateContent.replace(new RegExp(key, 'g'), value);
-  }
-  let templateJson = JSON.parse(templateContent);
 
-  templateJson.items = data
-
-  return templateJson
+  return {
+    ...templateObj,
+    title: applyTemplate(templateObj.title, replacements),
+    description: applyTemplate(templateObj.description, replacements),
+    pubDate: applyTemplate(templateObj.pubDate, replacements),
+    items: data
+  };
 }
 
-function JsonToRss(json){
+function JsonToRss(json) {
   const rssFeed = {
     rss: {
-      $: { version: "2.0" },
+      $: { version: '2.0' },
       channel: {
         title: json.title,
         link: json.link,
@@ -81,10 +99,9 @@ function JsonToRss(json){
     }
   };
 
-  const builder = new Builder({ headless: true });
-  return builder.buildObject(rssFeed);
+  return xmlBuilder.buildObject(rssFeed);
 }
 
 module.exports = {
   save
-}
+};
