@@ -2,7 +2,7 @@
   "title": "GitHub Starlark Languages Monthly Trending",
   "description": "Monthly Trending of Starlark Languages in GitHub",
   "link": "https://github.com/isboyjc/github-trending-api",
-  "pubDate": "Mon, 07 Dec 2026 17:48:23 GMT",
+  "pubDate": "Tue, 08 Dec 2026 11:39:04 GMT",
   "items": [
     {
       "title": "GoogleContainerTools/distroless",
@@ -10,9 +10,9 @@
       "description": "🥑 Language focused docker images, minus the operating system.",
       "language": "Starlark",
       "languageColor": "#76d275",
-      "stars": "23,347",
+      "stars": "23,348",
       "forks": "1,451",
-      "addStars": "152",
+      "addStars": "150",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/1304826?s=40&v=4",
@@ -42,7 +42,7 @@
       "description": "Public interface definitions of Google APIs.",
       "language": "Starlark",
       "languageColor": "#76d275",
-      "stars": "8,860",
+      "stars": "8,861",
       "forks": "2,640",
       "addStars": "59",
       "contributors": [
@@ -180,6 +180,43 @@
       ]
     },
     {
+      "title": "bazelbuild/bazel-central-registry",
+      "url": "https://github.com/bazelbuild/bazel-central-registry",
+      "description": "The central registry of Bazel modules for the Bzlmod external dependency system.",
+      "language": "Starlark",
+      "languageColor": "#76d275",
+      "stars": "404",
+      "forks": "1,001",
+      "addStars": "6",
+      "contributors": [
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/3775001?s=40&v=4",
+          "name": "Vertexwahn",
+          "url": "https://github.com/Vertexwahn"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/208529797?s=40&v=4",
+          "name": "aspect-marvin",
+          "url": "https://github.com/aspect-marvin"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/210917734?s=40&v=4",
+          "name": "bazel-contrib-bot",
+          "url": "https://github.com/bazel-contrib-bot"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/4312191?s=40&v=4",
+          "name": "fmeum",
+          "url": "https://github.com/fmeum"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/26427366?s=40&v=4",
+          "name": "UebelAndre",
+          "url": "https://github.com/UebelAndre"
+        }
+      ]
+    },
+    {
       "title": "tilt-dev/tilt-extensions",
       "url": "https://github.com/tilt-dev/tilt-extensions",
       "description": "Extensions for Tilt",
@@ -208,43 +245,6 @@
           "avatar": "https://avatars.githubusercontent.com/u/7453991?s=40&v=4",
           "name": "landism",
           "url": "https://github.com/landism"
-        }
-      ]
-    },
-    {
-      "title": "bazelbuild/bazel-central-registry",
-      "url": "https://github.com/bazelbuild/bazel-central-registry",
-      "description": "The central registry of Bazel modules for the Bzlmod external dependency system.",
-      "language": "Starlark",
-      "languageColor": "#76d275",
-      "stars": "404",
-      "forks": "997",
-      "addStars": "6",
-      "contributors": [
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/3775001?s=40&v=4",
-          "name": "Vertexwahn",
-          "url": "https://github.com/Vertexwahn"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/208529797?s=40&v=4",
-          "name": "aspect-marvin",
-          "url": "https://github.com/aspect-marvin"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/210917734?s=40&v=4",
-          "name": "bazel-contrib-bot",
-          "url": "https://github.com/bazel-contrib-bot"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/4312191?s=40&v=4",
-          "name": "fmeum",
-          "url": "https://github.com/fmeum"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/26427366?s=40&v=4",
-          "name": "UebelAndre",
-          "url": "https://github.com/UebelAndre"
         }
       ]
     },
@@ -281,45 +281,13 @@
       ]
     },
     {
-      "title": "google/fully-homomorphic-encryption",
-      "url": "https://github.com/google/fully-homomorphic-encryption",
-      "description": "Homomorphic Encryption demos",
-      "language": "Starlark",
-      "languageColor": "#76d275",
-      "stars": "3,790",
-      "forks": "281",
-      "addStars": "7",
-      "contributors": [
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/2467754?s=40&v=4",
-          "name": "j2kun",
-          "url": "https://github.com/j2kun"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/1027767?s=40&v=4",
-          "name": "ericastor",
-          "url": "https://github.com/ericastor"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/6102220?s=40&v=4",
-          "name": "code-perspective",
-          "url": "https://github.com/code-perspective"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/5194569?s=40&v=4",
-          "name": "asraa",
-          "url": "https://github.com/asraa"
-        }
-      ]
-    },
-    {
       "title": "bazelbuild/rules_rust",
       "url": "https://github.com/bazelbuild/rules_rust",
       "description": "Rust rules for Bazel",
       "language": "Starlark",
       "languageColor": "#76d275",
       "stars": "858",
-      "forks": "701",
+      "forks": "700",
       "addStars": "6",
       "contributors": [
         {
