@@ -2,7 +2,7 @@
   "title": "GitHub Nix Languages Monthly Trending",
   "description": "Monthly Trending of Nix Languages in GitHub",
   "link": "https://github.com/isboyjc/github-trending-api",
-  "pubDate": "Tue, 22 Dec 2026 07:18:11 GMT",
+  "pubDate": "Wed, 23 Dec 2026 06:53:20 GMT",
   "items": [
     {
       "title": "NixOS/nixpkgs",
@@ -10,9 +10,9 @@
       "description": "Nix Packages collection & NixOS",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "27,282",
+      "stars": "27,305",
       "forks": "21,163",
-      "addStars": "403",
+      "addStars": "411",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/37933096?s=40&v=4",
@@ -47,9 +47,9 @@
       "description": "Manage a user environment using Nix [maintainer=@khaneliman, @rycee]",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "10,635",
-      "forks": "2,545",
-      "addStars": "126",
+      "stars": "10,639",
+      "forks": "2,547",
+      "addStars": "122",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/1778670?s=40&v=4",
@@ -84,9 +84,9 @@
       "description": "Manage your macOS using Nix",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "6,161",
-      "forks": "688",
-      "addStars": "84",
+      "stars": "6,165",
+      "forks": "690",
+      "addStars": "87",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/689294?s=40&v=4",
@@ -116,9 +116,9 @@
       "description": "Declarative disk partitioning and formatting using nix [maintainers=@lassulus @Enzime @iFreilicht @Mic92 @phaer]",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "3,530",
-      "forks": "351",
-      "addStars": "91",
+      "stars": "3,531",
+      "forks": "352",
+      "addStars": "88",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/621759?s=40&v=4",
@@ -143,9 +143,9 @@
       "description": "Atomic secret provisioning for NixOS based on sops",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "3,351",
+      "stars": "3,356",
       "forks": "249",
-      "addStars": "67",
+      "addStars": "71",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/96200?s=40&v=4",
@@ -160,13 +160,45 @@
       ]
     },
     {
+      "title": "NixOS/nixos-hardware",
+      "url": "https://github.com/NixOS/nixos-hardware",
+      "description": "A collection of NixOS modules covering hardware quirks.",
+      "language": "Nix",
+      "languageColor": "#7e7eff",
+      "stars": "3,394",
+      "forks": "1,020",
+      "addStars": "31",
+      "contributors": [
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/96200?s=40&v=4",
+          "name": "Mic92",
+          "url": "https://github.com/Mic92"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/329349?s=40&v=4",
+          "name": "mexisme",
+          "url": "https://github.com/mexisme"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/1643293?s=40&v=4",
+          "name": "lukateras",
+          "url": "https://github.com/lukateras"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/10998835?s=40&v=4",
+          "name": "doronbehar",
+          "url": "https://github.com/doronbehar"
+        }
+      ]
+    },
+    {
       "title": "supabase/postgres",
       "url": "https://github.com/supabase/postgres",
       "description": "PostgreSQL with extensions and Supabase stuff",
       "language": "Nix",
       "languageColor": "#7e7eff",
       "stars": "1,813",
-      "forks": "291",
+      "forks": "292",
       "addStars": "6",
       "contributors": [
         {
@@ -197,34 +229,39 @@
       ]
     },
     {
-      "title": "NixOS/nixos-hardware",
-      "url": "https://github.com/NixOS/nixos-hardware",
-      "description": "A collection of NixOS modules covering hardware quirks.",
+      "title": "NixOS/infra",
+      "url": "https://github.com/NixOS/infra",
+      "description": "Infrastructure as Code for the NixOS.org ecosystem [maintainers=@mweinelt, @Mic92, @arianvp, @vcunat, @jfly]",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "3,394",
-      "forks": "1,019",
-      "addStars": "31",
+      "stars": "393",
+      "forks": "164",
+      "addStars": "8",
       "contributors": [
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/1148549?s=40&v=4",
+          "name": "edolstra",
+          "url": "https://github.com/edolstra"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/131599?s=40&v=4",
+          "name": "mweinelt",
+          "url": "https://github.com/mweinelt"
+        },
+        {
+          "avatar": "https://avatars.githubusercontent.com/u/76716?s=40&v=4",
+          "name": "grahamc",
+          "url": "https://github.com/grahamc"
+        },
         {
           "avatar": "https://avatars.githubusercontent.com/u/96200?s=40&v=4",
           "name": "Mic92",
           "url": "https://github.com/Mic92"
         },
         {
-          "avatar": "https://avatars.githubusercontent.com/u/329349?s=40&v=4",
-          "name": "mexisme",
-          "url": "https://github.com/mexisme"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/1643293?s=40&v=4",
-          "name": "lukateras",
-          "url": "https://github.com/lukateras"
-        },
-        {
-          "avatar": "https://avatars.githubusercontent.com/u/10998835?s=40&v=4",
-          "name": "doronbehar",
-          "url": "https://github.com/doronbehar"
+          "avatar": "https://avatars.githubusercontent.com/u/1785925?s=40&v=4",
+          "name": "vcunat",
+          "url": "https://github.com/vcunat"
         }
       ]
     },
@@ -234,9 +271,9 @@
       "description": "NixOS MicroVMs",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "3,171",
+      "stars": "3,174",
       "forks": "252",
-      "addStars": "72",
+      "addStars": "74",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/12923?s=40&v=4",
@@ -266,9 +303,9 @@
       "description": "Nix packages for AI coding agents and development tools. Automatically updated daily.",
       "language": "Nix",
       "languageColor": "#7e7eff",
-      "stars": "2,417",
-      "forks": "375",
-      "addStars": "112",
+      "stars": "2,423",
+      "forks": "376",
+      "addStars": "116",
       "contributors": [
         {
           "avatar": "https://avatars.githubusercontent.com/u/96200?s=40&v=4",
